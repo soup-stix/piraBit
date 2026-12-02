@@ -1,0 +1,4 @@
+github.com/jackpal/bencode-go v1.2.1 h1:n97noJxyqUU4jQeWhEDuGvoHT73N4RE6EaiHAbfw0NI=
+github.com/jackpal/bencode-go v1.2.1/go.mod h1:6jI9mUjO3GQbZti3JizEfxTzRfWOM8oBBcwbwlTfceI=
+golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
