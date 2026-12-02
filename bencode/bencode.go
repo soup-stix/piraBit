@@ -1,6 +1,7 @@
 package bencode
 
 import (
+	"bytes"
 	"fmt"
 	"os"
 
@@ -29,15 +30,27 @@ type rawTorrent struct {
 
 // ReadFileAndParseBencode reads a .torrent file and parses it into a torrent.Torrent.
 func ReadFileAndParseBencode(filePath string) (*torrent.Torrent, error) {
-	f, err := os.Open(filePath)
+	fileBytes, err := os.ReadFile(filePath)
 	if err != nil {
-		return nil, fmt.Errorf("opening file: %w", err)
+		return nil, fmt.Errorf("reading file: %w", err)
 	}
-	defer f.Close()
 
 	var raw rawTorrent
-	if err := bencodego.Unmarshal(f, &raw); err != nil {
+	if err := bencodego.Unmarshal(bytes.NewReader(fileBytes), &raw); err != nil {
 		return nil, fmt.Errorf("parsing bencode: %w", err)
+	}
+
+	var infoHash torrent.InfoHash
+	decoded, err := bencodego.Decode(bytes.NewReader(fileBytes))
+	if err == nil {
+		if rootMap, ok := decoded.(map[string]interface{}); ok {
+			if infoVal, ok := rootMap["info"]; ok {
+				var infoBuf bytes.Buffer
+				if err := bencodego.Marshal(&infoBuf, infoVal); err == nil {
+					infoHash = (&torrent.Torrent{}).GenerateInfoHash(infoBuf.Bytes())
+				}
+			}
+		}
 	}
 
 	var info *torrent.Info
@@ -70,5 +83,6 @@ func ReadFileAndParseBencode(filePath string) (*torrent.Torrent, error) {
 		Comment:      raw.Comment,
 		CreatedBy:    raw.CreatedBy,
 		CreationDate: raw.CreationDate,
+		InfoHash:     infoHash,
 	}, nil
 }
