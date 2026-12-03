@@ -18,11 +18,11 @@ import (
 )
 
 const (
-	udpConnectMagic  uint64 = 0x41727101980
-	udpActionConnect uint32 = 0
+	udpConnectMagic   uint64 = 0x41727101980
+	udpActionConnect  uint32 = 0
 	udpActionAnnounce uint32 = 1
-	udpActionError   uint32 = 3
-	trackerTimeout          = 5 * time.Second
+	udpActionError    uint32 = 3
+	trackerTimeout           = 5 * time.Second
 )
 
 // GatherTrackerDetails queries all trackers in t.AnnounceList (or falls back to t.Announce
